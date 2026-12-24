@@ -1,7 +1,7 @@
 // Shared by the module, the app and the overlay.
 #pragma once
 
-#define GO_VERSION "0.1.0"
+#define GO_VERSION "0.1.1"
 
 // Program id of the background module (atmosphere/contents/<id>/). Its own, next to DockView's ...D0CC.
 #define SYSMODULE_TID 0x420000000000D0CDULL

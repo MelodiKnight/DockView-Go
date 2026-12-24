@@ -44,7 +44,7 @@ static long long written;
 static void status_write(void) {
     FILE *f = fopen(STATUS_PATH, "w");
     written = clock_now();
-    if (!f) return;
+    if (!f) { written = 0; return; }           // DockView's module may be reading it: again in a moment
     fprintf(f, "%lld\n%s\n%s\n%s\n%lld\n", written, state_now, text_now, status_icon, status_clock_off);
     fclose(f);
 }
