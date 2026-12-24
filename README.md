@@ -78,7 +78,7 @@ Save the link in a text file on the SD card: `config/dockview-go/webhook.txt`.
 ## Good to know
 
 - Discord has no public documentation for setting a status this way. It can stop working at any time, and nobody can promise that Discord is fine with it. Use it at your own risk.
-- If [DockView](https://github.com/MelodiKnight/DockView) on your PC shows your game on Discord too, the game can appear twice. Turn Discord off in one of them. The same goes for other Discord modules.
+- [DockView](https://github.com/MelodiKnight/DockView) on your PC can show your game on Discord too. From version 0.9.3 it stays quiet while DockView Go is running, so update its module as well. With other Discord modules the game can appear twice.
 - An open `.nro` is shown as "Homebrew", because the console doesn't say which one it is.
 - Something isn't working? **Help > Find a problem** checks everything.
 
