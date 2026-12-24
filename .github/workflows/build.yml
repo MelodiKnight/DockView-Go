@@ -1,0 +1,44 @@
+name: Build
+on: [push, pull_request, workflow_dispatch]
+permissions: {contents: read}
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: devkitpro/devkita64:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Libraries
+        run: |
+          pkgs="switch-curl switch-libjson-c switch-sdl2 switch-sdl2_ttf switch-sdl2_image"
+          dkp-pacman -Q $pkgs >/dev/null 2>&1 || dkp-pacman -Sy --noconfirm --needed $pkgs
+      - run: make dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dockview-go
+          path: |
+            out/dockview-go-*.zip
+            out/exefs.nsp
+            out/dockview-go.nro
+            out/dockview-go.ovl
+            out/SHA256SUMS
+            out/LICENSE.txt
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq libcurl4-openssl-dev libjson-c-dev zlib1g-dev libssl-dev
+      - run: tests/run.sh
+  pictures:              # the app's screens, drawn on a PC
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq libsdl2-dev libsdl2-ttf-dev libsdl2-image-dev fonts-noto-cjk imagemagick
+      - run: |
+          cd app && cc -Wall tools/preview.c source/ui.c source/qrcodegen.c -Isource -I../include $(sdl2-config --cflags --libs) -lSDL2_ttf -lSDL2_image -lm -o /tmp/preview
+          mkdir /tmp/pics && UI_FONT=$(fc-match -f '%{file}' 'Noto Sans CJK JP') SDL_VIDEODRIVER=dummy /tmp/preview /tmp/pics
+          cd /tmp/pics && mogrify -format png *.bmp && rm *.bmp
+      - uses: actions/upload-artifact@v4
+        with: {name: pictures, path: /tmp/pics}

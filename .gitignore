@@ -1,0 +1,13 @@
+# build output
+out/
+build/
+exefs/
+*.elf
+*.nso
+*.npdm
+*.nsp
+*.nro
+*.nacp
+*.map
+*.lst
+*.ovl
